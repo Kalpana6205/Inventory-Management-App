@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ action }} Movement</h2>
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label">Movement ID</label>
+    <input class="form-control" name="movement_id" {% if movement %}value="{{movement.movement_id}}" readonly{% endif %}>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Product</label>
+    <select class="form-select" name="product_id">
+      {% for p in products %}
+      <option value="{{p.product_id}}" {% if movement and movement.product_id==p.product_id %}selected{% endif %}>{{p.name}} ({{p.product_id}})</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">From (optional)</label>
+    <select class="form-select" name="from_location">
+      <option value="">-- none --</option>
+      {% for l in locations %}<option value="{{l.location_id}}" {% if movement and movement.from_location==l.location_id %}selected{% endif %}>{{l.name}} ({{l.location_id}})</option>{% endfor %}
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">To (optional)</label>
+    <select class="form-select" name="to_location">
+      <option value="">-- none --</option>
+      {% for l in locations %}<option value="{{l.location_id}}" {% if movement and movement.to_location==l.location_id %}selected{% endif %}>{{l.name}} ({{l.location_id}})</option>{% endfor %}
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Quantity</label>
+    <input class="form-control" type="number" name="qty" min="1" value="{{ movement.qty if movement else 1 }}">
+  </div>
+  <button class="btn btn-success">{{ action }}</button>
+  <a class="btn btn-link" href="{{ url_for('movements') }}">Cancel</a>
+</form>
+{% endblock %}
